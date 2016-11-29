@@ -5,29 +5,38 @@ PasswordInputView is a custom view for inputing password like that aliPay or wec
 
 # Principle
 1.The custom view named 'PasswordInputView' inherit EditText,because this custom view is editabled and is used for inputing password.
+
 2.for custom propery in layout file(xml),you should achive the constructor method with the param of 'AttributeSet'.
 
-`public PasswordInputView(Context context, AttributeSet attr) {
-		    super(context, attr);
-		    init(context, attr);
-	}`
+```
+public PasswordInputView(Context context, AttributeSet attr) {
+		super(context, attr);
+		init(context, attr);
+	}
+```
+
+
 3.The property of passwordInputView is defined in 'value/attrs.xml',as follow,
 
-`<?xml version="1.0" encoding="utf-8"?>
+```
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<declare-styleable name="Passwordinputview">
 	    <attr name="passwordLength" format="integer"/>
-		    <attr name="borderWidth" format="dimension"/>
-    		<attr name="borderRadius" format="dimension"/>
-		    <attr name="borderColor" format="color"/>
-		    <attr name="passwordWidth" format="dimension"/>
-		    <attr name="passwordColor" format="color"/>
+		<attr name="borderWidth" format="dimension"/>
+		<attr name="borderRadius" format="dimension"/>
+		<attr name="borderColor" format="color"/>
+		<attr name="passwordWidth" format="dimension"/>
+		<attr name="passwordColor" format="color"/>
 	</declare-styleable>
-</resources>`
+</resources>
+```
+
 
 4.Override the OnDraw(Canvas canvas),include draw rectangle,draw content area,draw split line,draw circle.
 
-`@Override
+```
+    @Override
 	protected void onDraw(Canvas canvas) {
 		// TODO Auto-generated method stub
 		super.onDraw(canvas);
@@ -59,15 +68,20 @@ PasswordInputView is a custom view for inputing password like that aliPay or wec
 			px = width * i / passwordLength + halfWidth;
 			canvas.drawCircle(px, py, passwordWidth, passwordPaint);
 		}
-	}`
+	}
+```
+
 
 5.Define the method of set property,eg,
 
-`public void setBorderWidth(int borderWidth) {
-		this.borderWidth = borderWidth;
-		borderPaint.setStrokeWidth(borderWidth);
-		postInvalidate();
-	}`
+```
+public void setBorderWidth(int borderWidth) {
+	this.borderWidth = borderWidth;
+	borderPaint.setStrokeWidth(borderWidth);
+	postInvalidate();
+}
+```
+
 
 # The effect of map
 ![effect map](https://github.com/Ericsongyl/PasswordInputView/blob/master/GIF.gif)
